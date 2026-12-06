@@ -1,13 +1,21 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #FAF9F6;
+  --foreground: #1C1917;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-elaris-bg: #FAF9F6;
+  --color-elaris-card: #FFFFFF;
+  --color-elaris-border: #E7E5E4;
+  --color-elaris-ink: #1C1917;
+  --color-elaris-ink-muted: #6B655F;
+  --color-elaris-infrared: #C2410C;
+  --color-elaris-infrared-hover: #EA580C;
+  --color-elaris-emerald: #059669;
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
@@ -22,5 +30,5 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
 }
