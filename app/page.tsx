@@ -19,7 +19,6 @@ import {
 } from "lucide-react";
 
 import {
-  APPROVAL_ROWS,
   ACTIVITY_ROWS,
   CSAT,
   ESCALATIONS,
@@ -30,7 +29,6 @@ import {
   PRODUCT_BY_ID,
   TEAM,
   WAREHOUSE_BY_ID,
-  type ApprovalRow,
   type ActivityRow,
   type EscalationCard,
   type InvoiceRow,
@@ -99,18 +97,6 @@ function MiniSparkline({
         strokeLinejoin="round"
       />
     </svg>
-  );
-}
-
-function ApprovalBadge({ status }: { status: ApprovalRow["status"] }) {
-  return (
-    <span className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-[10px] font-semibold border ${
-      status === "ready"
-        ? "bg-emerald-50 border-emerald-100 text-emerald-700"
-        : "bg-[#FDF0EC] border-[#FED7D2] text-elaris-infrared"
-    }`}>
-      {status.charAt(0).toUpperCase() + status.slice(1)}
-    </span>
   );
 }
 
@@ -864,13 +850,6 @@ export default function Dashboard() {
     },
   ];
 
-  const filteredApprovals = useMemo(
-    () =>
-      APPROVAL_ROWS.filter(
-        (row) => selectedMarket === "ALL" || row.market === selectedMarket
-      ),
-    [selectedMarket]
-  );
   const filteredActivity = useMemo(
     () =>
       ACTIVITY_ROWS.filter(
@@ -1012,30 +991,6 @@ export default function Dashboard() {
               ))}
             </div>
           </div>
-        </section>
-
-        {/* Pending Approvals — full width */}
-        <section className="mt-12">
-          <DataTable
-            title="Pending Approvals"
-            columns={[
-              { key: "vendor", label: "Vendor" },
-              { key: "amount", label: "Amount" },
-              { key: "type", label: "Type" },
-              {
-                key: "status",
-                label: "Status",
-                render: (row) => <ApprovalBadge status={row.status} />,
-              },
-              { key: "due", label: "Due" },
-              {
-                key: "action",
-                label: "Action",
-                render: () => <ActionButton onClick={() => {}}>Approve</ActionButton>,
-              },
-            ]}
-            rows={filteredApprovals}
-          />
         </section>
 
         {/* Recent Sync Activity — full width */}
